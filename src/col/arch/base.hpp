@@ -139,7 +139,7 @@ private:
     constexpr BitboardBase map(Fn&& fn) const {
         BitboardBase result{};
         [&]<size_t... i>(std::index_sequence<i...>) {
-            (store_block(result.data, i, fn(load_block(data, i))), ...);
+            (store_block(result.data, i, static_cast<Block>(fn(load_block(data, i)))), ...);
         }(std::make_index_sequence<blocks>());
         [&]<size_t... i>(std::index_sequence<i...>) {
             ((result.data[tailStart + i] = static_cast<T>(fn(data[tailStart + i]))), ...);
@@ -150,7 +150,7 @@ private:
     template <typename Fn>
     constexpr BitboardBase& map_assign(Fn&& fn) {
         [&]<size_t... i>(std::index_sequence<i...>) {
-            (store_block(data, i, fn(load_block(data, i))), ...);
+            (store_block(data, i, static_cast<Block>(fn(load_block(data, i)))), ...);
         }(std::make_index_sequence<blocks>());
         [&]<size_t... i>(std::index_sequence<i...>) {
             ((data[tailStart + i] = static_cast<T>(fn(data[tailStart + i]))), ...);
@@ -161,7 +161,7 @@ private:
     template <typename Fn>
     constexpr BitboardBase& zip_assign(const BitboardBase& other, Fn&& fn) {
         [&]<size_t... i>(std::index_sequence<i...>) {
-            (store_block(data, i, fn(load_block(data, i), load_block(other.data, i))), ...);
+            (store_block(data, i, static_cast<Block>(fn(load_block(data, i), load_block(other.data, i)))), ...);
         }(std::make_index_sequence<blocks>());
         [&]<size_t... i>(std::index_sequence<i...>) {
             ((data[tailStart + i] = static_cast<T>(fn(data[tailStart + i], other.data[tailStart + i]))), ...);

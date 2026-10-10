@@ -11,13 +11,13 @@ namespace Cobra::Arch {
 
 template <typename T, size_t N, typename Backend>
 struct BitboardBase {
-    using Block = Backend::Block;
-    std::array<T, N> data;
-
-protected:
+private:
     static constexpr size_t lanes = Backend::lanes;
     static constexpr size_t blocks = N / lanes;
     static constexpr size_t tailStart = blocks * lanes;
+
+    using Block = Backend::Block;
+    std::array<T, N> data;
 
     static constexpr Block load_block(const std::array<T, N>& values, const size_t block) {
         return Backend::load(values.data() + (block * lanes));

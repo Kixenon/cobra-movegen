@@ -10,8 +10,8 @@ namespace Cobra::Arch {
 
 template <typename T>
 struct SimdBackend {
-    using Block = std::experimental::fixed_size_simd<T, 8>;
     static constexpr size_t lanes = 8;
+    using Block = std::experimental::fixed_size_simd<T, lanes>;
 
     static Block splat(const T value) {
         return Block(value);

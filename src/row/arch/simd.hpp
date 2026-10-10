@@ -18,10 +18,10 @@ struct Bitboard : BitboardBase<T, N> {
     using Base::operator=;
 
 private:
-    using SimdBlock = std::experimental::fixed_size_simd<uint64_t, lanes>;
     static constexpr size_t lanes = N >= 4 ? 4 : 2;
     static constexpr size_t blocks = N / lanes;
     static constexpr size_t tailStart = blocks * lanes;
+    using SimdBlock = std::experimental::fixed_size_simd<uint64_t, lanes>;
 
     static SimdBlock load_block(const std::array<uint64_t, N>& values, size_t block) {
         return SimdBlock(values.data() + (block * lanes), std::experimental::element_aligned);

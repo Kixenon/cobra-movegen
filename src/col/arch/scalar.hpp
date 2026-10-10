@@ -8,8 +8,8 @@ namespace Cobra::Arch {
 
 template <typename T>
 struct ScalarBackend {
-    using Block = T;
     static constexpr size_t lanes = 1;
+    using Block = T;
 
     static constexpr Block splat(const T value) {
         return value;

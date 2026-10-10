@@ -122,8 +122,8 @@ struct NeonBackend {
         }
     };
 
-    using Block = NeonT;
     static constexpr size_t lanes = sizeof(typename NeonT::Native) / sizeof(T);
+    using Block = NeonT;
 
     static constexpr Block splat(const T value) {
         return Block::splat(value);
